@@ -1,7 +1,7 @@
 # Companies that asked my solved problems
 
 Source: github.com/snehasishroy/leetcode-companywise-interview-questions
-Data snapshot: 12 July 2026 | Checked: 22 December 2026
+Data snapshot: 12 July 2026 | Checked: 23 December 2026
 
 Tags are user-reported. No tag does not mean a company never asks it.
 Recency is counted back from the snapshot date.
@@ -12,6 +12,7 @@ Recency is counted back from the snapshot date.
 |---|---------|----------|------------|-------------|-------------------------------|
 | 1 | Minimum Stack | 155. Min Stack | Medium | 22 December 2026 | 8 of 15 |
 | 2 | Evaluate Reverse Polish Notation | 150. Evaluate Reverse Polish Notation | Medium | 22 December 2026 | 4 of 15 |
+| 3 | Valid Sudoku | 36. Valid Sudoku | Medium | 23 December 2026 | 5 of 15 |
 
 ## 1. Minimum Stack
 
@@ -32,3 +33,13 @@ Last solved: 22 December 2026
 | Within 3 months | Google, Amazon | Meta |
 | Within 6 months | Microsoft | - |
 | Older than 6 months | Apple, LinkedIn | Oracle |
+
+## 3. Valid Sudoku
+
+Last solved: 23 December 2026
+
+| Last reported | Focus | Watch |
+|---|---|---|
+| Within 3 months | Google, Microsoft, Amazon, Apple | - |
+| Within 6 months | - | Meta |
+| Older than 6 months | LinkedIn, Uber | Oracle |
