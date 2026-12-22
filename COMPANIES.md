@@ -11,6 +11,7 @@ Recency is counted back from the snapshot date.
 | # | Problem | LeetCode | Difficulty | Last solved | Focus companies with a report |
 |---|---------|----------|------------|-------------|-------------------------------|
 | 1 | Minimum Stack | 155. Min Stack | Medium | 22 December 2026 | 8 of 15 |
+| 2 | Evaluate Reverse Polish Notation | 150. Evaluate Reverse Polish Notation | Medium | 22 December 2026 | 4 of 15 |
 
 ## 1. Minimum Stack
 
@@ -21,3 +22,13 @@ Last solved: 22 December 2026
 | Within 3 months | Google, Microsoft, Amazon | Meta |
 | Within 6 months | NVIDIA | - |
 | Older than 6 months | Apple, LinkedIn, Adobe, Salesforce, Uber | Flipkart, IBM, Oracle, Palo Alto Networks, Snowflake |
+
+## 2. Evaluate Reverse Polish Notation
+
+Last solved: 22 December 2026
+
+| Last reported | Focus | Watch |
+|---|---|---|
+| Within 3 months | Google, Amazon | Meta |
+| Within 6 months | Microsoft | - |
+| Older than 6 months | Apple, LinkedIn | Oracle |
