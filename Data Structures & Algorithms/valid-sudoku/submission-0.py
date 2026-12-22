@@ -1,3 +1,14 @@
+# Time:  O(1) on the fixed 9x9 board; O(n^2) for an n x n board
+# Space: O(1) on 9x9; O(n) for the single reused set
+#
+# Interview note: acceptable and optimal in big-O, but it scans the board
+# three times with repeated code. Better to present a single pass with sets
+# for rows, cols and boxes, box = (r // 3) * 3 + c // 3
+# (that uses O(n^2) space, a fair trade-off to mention).
+# Asked at: Google, Microsoft, Amazon, Apple, LinkedIn, Uber
+#   | Watch: Meta, Oracle
+# (my assessment, not a guarantee; company tags are user-reported)
+
 class Solution:
     def isValidSudoku(self, board: List[List[str]]) -> bool:
 
