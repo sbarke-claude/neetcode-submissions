@@ -1,3 +1,12 @@
+# Time:  O(n), n = number of tokens (one pass to parse, one to evaluate)
+# Space: O(n) for the parsed list and the stack
+#
+# Interview note: optimal complexity, but present submission-3 instead.
+# Using exceptions to tell operators from numbers, plus an extra parsing
+# pass, adds code an interviewer is likely to question.
+# Asked at: Google, Amazon, Microsoft, Apple, LinkedIn | Watch: Meta, Oracle
+# (my assessment, not a guarantee; company tags are user-reported)
+
 class Solution:
     def parse_token(self, token: str):
         try:
