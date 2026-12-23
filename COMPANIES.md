@@ -13,6 +13,7 @@ Recency is counted back from the snapshot date.
 | 1 | Minimum Stack | 155. Min Stack | Medium | 22 December 2026 | 8 of 15 |
 | 2 | Evaluate Reverse Polish Notation | 150. Evaluate Reverse Polish Notation | Medium | 22 December 2026 | 4 of 15 |
 | 3 | Valid Sudoku | 36. Valid Sudoku | Medium | 23 December 2026 | 5 of 15 |
+| 4 | Longest Substring Without Duplicates | 3. Longest Substring Without Repeating Characters | Medium | 23 December 2026 | 11 of 15 |
 
 ## 1. Minimum Stack
 
@@ -43,3 +44,13 @@ Last solved: 23 December 2026
 | Within 3 months | Google, Microsoft, Amazon, Apple | - |
 | Within 6 months | - | Meta |
 | Older than 6 months | LinkedIn, Uber | Oracle |
+
+## 4. Longest Substring Without Duplicates
+
+Last solved: 23 December 2026
+
+| Last reported | Focus | Watch |
+|---|---|---|
+| Within 3 months | Google, Microsoft, Apple, Amazon | Meta, IBM |
+| Within 6 months | LinkedIn, NVIDIA | - |
+| Older than 6 months | Adobe, Salesforce, Atlassian, Uber, D. E. Shaw, Rippling | Oracle, Cisco, Palo Alto Networks, ServiceNow, Flipkart |
