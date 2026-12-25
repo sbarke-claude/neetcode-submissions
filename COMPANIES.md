@@ -1,7 +1,7 @@
 # Companies that asked my solved problems
 
 Source: github.com/snehasishroy/leetcode-companywise-interview-questions
-Data snapshot: 12 July 2026 | Checked: 24 December 2026
+Data snapshot: 12 July 2026 | Checked: 25 December 2026
 
 Tags are user-reported. No tag does not mean a company never asks it.
 Recency is counted back from the snapshot date.
@@ -15,6 +15,7 @@ Recency is counted back from the snapshot date.
 | 3 | Valid Sudoku | 36. Valid Sudoku | Medium | 23 December 2026 | 5 of 15 |
 | 4 | Longest Substring Without Duplicates | 3. Longest Substring Without Repeating Characters | Medium | 23 December 2026 | 11 of 15 |
 | 5 | Generate Parentheses | 22. Generate Parentheses | Medium | 23 December 2026 | 8 of 15 |
+| 6 | Car Fleet | 853. Car Fleet | Medium | 25 December 2026 | 3 of 15 |
 
 ## 1. Minimum Stack
 
@@ -64,3 +65,13 @@ Last solved: 23 December 2026
 |---|---|---|
 | Within 3 months | Google, Microsoft, Amazon, Salesforce | Meta |
 | Older than 6 months | Apple, NVIDIA, Adobe, Uber | Flipkart, Intuit, Oracle, ServiceNow |
+
+## 6. Car Fleet
+
+Last solved: 25 December 2026 (needs practice: solved after watching the solution)
+
+| Last reported | Focus | Watch |
+|---|---|---|
+| Within 3 months | Google | - |
+| Within 6 months | Microsoft, Amazon | - |
+| Older than 6 months | - | Meta, PhonePe |
