@@ -1,3 +1,13 @@
+# Time:  O(log n), n = length of nums (three binary searches)
+# Space: O(1)
+#
+# Interview note: correct and optimal in big-O, but it searches both halves.
+# Present submission-2 instead: it searches only the half that can hold target.
+# Asked at: Google, Microsoft, LinkedIn, Amazon, Uber, Adobe, Apple, NVIDIA,
+#   Salesforce, Cohesity
+#   | Watch: Meta, Oracle, Palo Alto Networks, Cisco, Flipkart, IBM
+# (my assessment, not a guarantee; company tags are user-reported)
+
 class Solution:
 
     def bin_search(self, arr, target, lo, hi):

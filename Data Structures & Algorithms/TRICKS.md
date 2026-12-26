@@ -1,0 +1,135 @@
+# DSA tricks to remember
+
+Short reminders from problems I solved. Read the matching section before a redo.
+
+## Before coding, on any problem
+
+1. Shrink it: what is the smallest piece I need?
+2. Write 4 or 5 answers by hand in a table.
+3. Look for the pattern: what stays, what cycles, what only moves forward?
+4. Write the rule in one plain sentence, then code it.
+5. Test one normal case and one edge case (one element, a tie, already sorted).
+
+## Binary search: getting the inequalities right
+
+Don't reason about `<` and `>` inside the loop. Pick **one yes/no question** first.
+
+1. Choose a question whose answers along the array look like `F F F T T T`.
+2. Write the T/F row for a small example. If it comes out `T T T F F F`, flip the question.
+3. Drop the question into the template. Only the question changes.
+
+```python
+def first_true(nums, question):
+    lo, hi = 0, len(nums) - 1
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if question(mid, hi):
+            hi = mid        # mid could be the first T, so keep it
+        else:
+            lo = mid + 1    # mid is F, so throw it away
+    return lo               # lo == hi here
+```
+
+If every answer could be F (nothing matches), start with `hi = len(nums)`, or check `nums[lo]` at the end.
+
+**Two loop styles. Don't mix them.**
+
+| Looking for | Loop | Move right | Move left | Return |
+|---|---|---|---|---|
+| A boundary (first T) | `lo < hi` | `lo = mid + 1` | `hi = mid` | `lo` |
+| An exact value | `lo <= hi` | `lo = mid + 1` | `hi = mid - 1` | `mid` when found, else `-1` |
+
+**Example: smallest element of a rotated array.** Compare with the last element.
+
+```
+values:                    4  5  6  7  0  1  2
+nums[mid] > nums[hi]:      T  T  T  T  F  F  F    flipped, so use the opposite
+nums[mid] <= nums[hi]:     F  F  F  F  T  T  T    first T = smallest
+```
+
+**Which half has the target?** `target <= nums[-1]` means the right half, otherwise the left half.
+The last element is the top of the right half, so it separates the two. The smallest element can't.
+
+Traps I hit:
+- `lo = mid` never ends: with `lo = 3, hi = 4`, `mid` is 3 again.
+- Returning `mid` instead of `lo`: wrong on `[2,1]`, and `mid` doesn't exist for `[5]`.
+- Comparing with the first element: it fails on an array that isn't rotated.
+
+From: [Search in Rotated Sorted Array](find-target-in-rotated-sorted-array/submission-2.py)
+
+## Grid index: `//` and `%`
+
+- Stays, then jumps (`0 0 0 1 1 1`): `//`
+- Cycles (`0 1 2 0 1 2`): `%`
+
+```
+start row = (box // boxes_per_row) * box_height
+start col = (box %  boxes_per_row) * box_width
+```
+
+Backwards, from a Sudoku cell to its box: `(r // 3) * 3 + c // 3`
+
+From: [Valid Sudoku](valid-sudoku/submission-0.py)
+
+## Sliding window
+
+- `start` only moves forward.
+- An old index before `start` is outside the window, so ignore it.
+- Condition: `if ch in last and last[ch] >= start`. The `in` check goes first.
+- Test with `"abba"`.
+
+From: [Longest Substring Without Duplicates](longest-substring-without-duplicates/submission-2.py)
+
+## Stack
+
+- **Evaluate as you go:** push numbers; on an operator, pop two, and the first one popped is the right-hand side.
+- **Compare with the group ahead, not the neighbour:** in Car Fleet, sort by position from the front and keep fleet times on a stack. A car joins if its time is `<=` the top. Ties join.
+- Keep times exact. `ceil` merges 2.2 and 2.8 by mistake.
+
+From: [Evaluate Reverse Polish Notation](evaluate-reverse-polish-notation/submission-3.py), [Car Fleet](car-fleet/submission-2.py)
+
+## Backtracking
+
+Draw the tree of choices first. Each node is one call.
+
+1. What does a call need to know? Those are the arguments.
+2. When is it finished? That is the base case.
+3. When is each choice allowed? One separate `if` per choice, not `if / else`.
+
+```python
+def generate(n):
+    result, path = [], []
+
+    def backtrack(opened, closed):
+        if opened == closed == n:
+            result.append("".join(path))
+            return
+        if closed < opened:
+            path.append(")")                # choose
+            backtrack(opened, closed + 1)   # explore
+            path.pop()                      # undo
+        if opened < n:
+            path.append("(")
+            backtrack(opened + 1, closed)
+            path.pop()
+
+    backtrack(0, 0)
+    return result
+```
+
+From: [Generate Parentheses](generate-parentheses/submission-0.py)
+
+## Python traps
+
+- `result.append(path)` saves the same list, which later `pop`s empty. Save `"".join(path)` or `path[:]`.
+- `for x in nums: x = int(x)` doesn't change the list. Build a new one.
+- `//` rounds down: `-7 // 2` is `-4`. To cut toward zero, use `int(a / b)`; for huge numbers divide the absolute values and add the sign back.
+- `"-11".isalnum()` is `False`. Check for operators first and treat the rest as numbers.
+- Sort two lists together: `sorted(zip(position, speed), reverse=True)`
+
+## Complexity in one line
+
+- Choices: (choices per slot) ^ (slots) × (cost of each). Brackets: `2^(2n) = 4^n` strings, so O(n · 4^n).
+- Balanced brackets are counted by the Catalan numbers, so the tight bound is O(4^n / √n).
+- Sorting, then one loop: O(n log n).
+- Recursion space is the deepest path, not the number of calls.
