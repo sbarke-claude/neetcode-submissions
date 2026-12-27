@@ -78,7 +78,29 @@ From: [Valid Sudoku](valid-sudoku/submission-0.py)
 - Condition: `if ch in last and last[ch] >= start`. The `in` check goes first.
 - Test with `"abba"`.
 
-From: [Longest Substring Without Duplicates](longest-substring-without-duplicates/submission-2.py)
+**Window with counts.** The map must always match the window: add 1 when a character enters, subtract 1 when it leaves, once each.
+
+- Longest repeating with `k` changes: valid when `window length - most frequent count <= k`.
+- Two loops are still O(n): `l` and `r` each move at most `n` times.
+
+```python
+def longest_repeating(s, k):
+    count, l, best = {}, 0, 0
+    for r in range(len(s)):
+        count[s[r]] = count.get(s[r], 0) + 1            # enters once
+        while (r - l + 1) - max(count.values()) > k:    # not valid: shrink
+            count[s[l]] -= 1                            # leaves once
+            l += 1
+        best = max(best, r - l + 1)
+    return best
+```
+
+Traps I hit:
+- Starting a new character's count at 0 instead of 1.
+- Counting `s[r]` at the top of a single `while` loop: it runs again when only `l` moved. Test with `"ABC"`, `k = 0` (answer 1).
+- With a single loop, count `s[r]` right after `r += 1`, and only if `r < n`.
+
+From: [Longest Substring Without Duplicates](longest-substring-without-duplicates/submission-2.py), [Longest Repeating Substring With Replacement](longest-repeating-substring-with-replacement/submission-0.py) (**practise again**)
 
 ## Stack
 

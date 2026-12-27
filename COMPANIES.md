@@ -1,7 +1,7 @@
 # Companies that asked my solved problems
 
 Source: github.com/snehasishroy/leetcode-companywise-interview-questions
-Data snapshot: 12 July 2026 | Checked: 26 December 2026
+Data snapshot: 12 July 2026 | Checked: 27 December 2026
 
 Tags are user-reported. No tag does not mean a company never asks it.
 Recency is counted back from the snapshot date.
@@ -17,6 +17,7 @@ Recency is counted back from the snapshot date.
 | 5 | Generate Parentheses | 22. Generate Parentheses | Medium | 23 December 2026 | 8 of 15 |
 | 6 | Car Fleet | 853. Car Fleet | Medium | 25 December 2026 | 3 of 15 |
 | 7 | Find Target in Rotated Sorted Array | 33. Search in Rotated Sorted Array | Medium | 26 December 2026 | 9 of 15 |
+| 8 | Longest Repeating Substring With Replacement | 424. Longest Repeating Character Replacement | Medium | 27 December 2026 | 6 of 15 |
 
 ## 1. Minimum Stack
 
@@ -86,3 +87,12 @@ Last solved: 26 December 2026 (needs practice: solved with hints)
 | Within 3 months | Google, Microsoft, LinkedIn, Amazon | Meta |
 | Within 6 months | Uber | Oracle, Palo Alto Networks |
 | Older than 6 months | Adobe, Apple, NVIDIA, Salesforce, Cohesity | Cisco, Flipkart, IBM |
+
+## 8. Longest Repeating Substring With Replacement
+
+Last solved: 27 December 2026 (**PRACTISE AGAIN: not yet solved alone**)
+
+| Last reported | Focus | Watch |
+|---|---|---|
+| Within 3 months | Google, Microsoft, Amazon, D. E. Shaw | Meta |
+| Older than 6 months | Adobe, Uber | ServiceNow |
