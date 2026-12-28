@@ -141,6 +141,16 @@ def generate(n):
 
 From: [Generate Parentheses](generate-parentheses/submission-0.py)
 
+## Hash map: one pass
+
+- Store what you still need, not what you have. For Two Sum: `hm[target - nums[i]] = i`.
+- Check `nums[i] in hm` before storing this number's own partner. Otherwise an element can pair with itself.
+- A match is found when the second number arrives, so one loop is enough.
+
+Test with `[3, 3]`, `target = 6` (answer `[0, 1]`).
+
+From: [Two Sum](two-integer-sum/submission-0.py)
+
 ## Python traps
 
 - `result.append(path)` saves the same list, which later `pop`s empty. Save `"".join(path)` or `path[:]`.
