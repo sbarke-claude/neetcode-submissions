@@ -10,6 +10,18 @@ Short reminders from problems I solved. Read the matching section before a redo.
 4. Write the rule in one plain sentence, then code it.
 5. Test one normal case and one edge case (one element, a tie, already sorted).
 
+## Which pattern? Quick cues
+
+| The problem says | Try |
+|---|---|
+| Find a partner, or "seen it before?" | Hash map or set |
+| Longest or shortest run of neighbours | Sliding window |
+| Sorted (or rotated), and O(log n) | Binary search |
+| Latest item first, or merge with the one ahead | Stack |
+| "Get the min at any time" in O(1) | Second stack |
+| Order on a line or by size matters | Sort first |
+| List all valid combinations | Backtracking |
+
 ## Binary search: getting the inequalities right
 
 Don't reason about `<` and `>` inside the loop. Pick **one yes/no question** first.
@@ -102,6 +114,36 @@ Traps I hit:
 
 From: [Longest Substring Without Duplicates](longest-substring-without-duplicates/submission-2.py), [Longest Repeating Substring With Replacement](longest-repeating-substring-with-replacement/submission-0.py) (**practise again**)
 
+## Sets: have I seen it?
+
+- A duplicate check is: `if x in seen`, fail; else `seen.add(x)`.
+- One group, one set. A Sudoku needs a set for each row, column and box.
+- One pass is enough: each cell goes into its three sets at once.
+- Skip the empty cells (`.`) first.
+
+```python
+def valid_sudoku(board):
+    rows = [set() for _ in range(9)]
+    cols = [set() for _ in range(9)]
+    boxes = [set() for _ in range(9)]
+    for r in range(9):
+        for c in range(9):
+            x = board[r][c]
+            if x == ".":
+                continue
+            b = (r // 3) * 3 + c // 3
+            if x in rows[r] or x in cols[c] or x in boxes[b]:
+                return False
+            rows[r].add(x)
+            cols[c].add(x)
+            boxes[b].add(x)
+    return True
+```
+
+Watch out: `[set()] * 9` makes nine names for **one** set.
+
+From: [Valid Sudoku](valid-sudoku/submission-0.py)
+
 ## Stack
 
 - **Evaluate as you go:** push numbers; on an operator, pop two, and the first one popped is the right-hand side.
@@ -109,6 +151,30 @@ From: [Longest Substring Without Duplicates](longest-substring-without-duplicate
 - Keep times exact. `ceil` merges 2.2 and 2.8 by mistake.
 
 From: [Evaluate Reverse Polish Notation](evaluate-reverse-polish-notation/submission-3.py), [Car Fleet](car-fleet/submission-2.py)
+
+## Design a stack with O(1) minimum
+
+- Don't search for the minimum when asked. Save it at push time.
+- Keep a second stack: "the minimum so far" at each level. Push and pop both together.
+
+```
+push:       5  7  3  8
+stack:      5  7  3  8
+minStack:   5  5  3  3
+```
+
+- `min(val, minStack[-1] if minStack else val)` handles the first push.
+
+From: [Minimum Stack](minimum-stack/submission-1.py)
+
+## Sort first
+
+- When neighbours on a line affect each other, sort by position, then walk once.
+- Keep paired values together: `sorted(zip(position, speed), reverse=True)` puts the car nearest the target first.
+- Turn each item into the one number you compare. In Car Fleet: `time = (target - pos) / speed`.
+- Cost: O(n log n), because the sort outweighs the single loop.
+
+From: [Car Fleet](car-fleet/submission-2.py) (**needs practice**)
 
 ## Backtracking
 
