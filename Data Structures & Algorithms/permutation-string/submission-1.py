@@ -1,3 +1,13 @@
+# !!! PRACTISE THIS AGAIN - SOLVED WITH STEP-BY-STEP HINTS !!!
+# Redo from a blank editor on 1 Jan 2027 and 8 Jan 2027, no hints.
+#
+# Time:  O(m + n*k), m = len(s1), n = len(s2), k = distinct letters in s1 (<= 26), so O(m + n)
+# Space: O(k), at most 26 letters, so O(1)
+#
+# Interview note: good to present as optimal. Likely follow-up: avoid all() at
+# every step by keeping a count of the letters that are currently at zero.
+# Asked at: Google, Microsoft, Amazon, Apple, Adobe, Databricks | Watch: Meta, Oracle, Cisco
+# (my assessment, not a guarantee; company tags are user-reported)
 class Solution:
     def checkInclusion(self, s1: str, s2: str) -> bool:
         hm = {}

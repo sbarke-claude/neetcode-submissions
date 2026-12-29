@@ -114,6 +114,20 @@ Traps I hit:
 
 From: [Longest Substring Without Duplicates](longest-substring-without-duplicates/submission-2.py), [Longest Repeating Substring With Replacement](longest-repeating-substring-with-replacement/submission-0.py) (**practise again**)
 
+**Fixed-size window** (Permutation in String). The window is always `len(s1)` long.
+
+- `count` means "how many of each letter I still need".
+- Every step, in this order: if too long, the left letter leaves (give it back, `+1`); the new letter enters (`-1`); then check for all zeros.
+- Too long means `right - left + 1 > m`, because the length already counts the new letter.
+
+Traps I hit:
+- `continue` in a `while` loop skipped `right += 1`, so it never ended.
+- `if / else` between entering and leaving: both can happen on one step. Test `"ab"`, `"ab"`.
+- Moving `left` without giving the letter back. Test `"ab"`, `"axb"` (False).
+- `>=` instead of `>`.
+
+From: [Permutation in String](permutation-string/submission-1.py) (**practise again**)
+
 ## Sets: have I seen it?
 
 - A duplicate check is: `if x in seen`, fail; else `seen.add(x)`.
@@ -213,9 +227,11 @@ From: [Generate Parentheses](generate-parentheses/submission-0.py)
 - Check `nums[i] in hm` before storing this number's own partner. Otherwise an element can pair with itself.
 - A match is found when the second number arrives, so one loop is enough.
 
+- The other way round, often easier to explain: look up `target - x`, then store `hm[x] = i`.
+
 Test with `[3, 3]`, `target = 6` (answer `[0, 1]`).
 
-From: [Two Sum](two-integer-sum/submission-0.py)
+From: [Two Sum](two-integer-sum/submission-1.py)
 
 ## Python traps
 
