@@ -1,3 +1,14 @@
+# Time:  O(log n), n = length of nums (two binary searches)
+# Space: O(1)
+#
+# Interview note: PRESENT THIS ONE, good as optimal (redo solved alone on
+# 29 Dec 2026). Tidy-up: delete the comments and the unreachable last return,
+# and use "target <= nums[-1]" to merge the first two cases.
+# Redo once more around 5 Jan 2027.
+# Asked at: Google, Microsoft, LinkedIn, Amazon, Uber, Adobe, Apple, NVIDIA,
+#   Salesforce, Cohesity
+#   | Watch: Meta, Oracle, Palo Alto Networks, Cisco, Flipkart, IBM
+# (my assessment, not a guarantee; company tags are user-reported)
 class Solution:
     def bin_search(self, arr, target, start,end):
         

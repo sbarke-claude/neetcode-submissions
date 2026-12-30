@@ -17,6 +17,7 @@ Short reminders from problems I solved. Read the matching section before a redo.
 | Find a partner, or "seen it before?" | Hash map or set |
 | Longest or shortest run of neighbours | Sliding window |
 | Sorted (or rotated), and O(log n) | Binary search |
+| Max or min of every window of size k | Monotonic deque |
 | Latest item first, or merge with the one ahead | Stack |
 | "Get the min at any time" in O(1) | Second stack |
 | Order on a line or by size matters | Sort first |
@@ -66,6 +67,9 @@ Traps I hit:
 - `lo = mid` never ends: with `lo = 3, hi = 4`, `mid` is 3 again.
 - Returning `mid` instead of `lo`: wrong on `[2,1]`, and `mid` doesn't exist for `[5]`.
 - Comparing with the first element: it fails on an array that isn't rotated.
+- Forgetting the `while` around the exact-value search.
+- Returning the value instead of the index.
+- Dry-run length 1, length 2 and no rotation before submitting.
 
 From: [Search in Rotated Sorted Array](find-target-in-rotated-sorted-array/submission-2.py)
 
@@ -127,6 +131,44 @@ Traps I hit:
 - `>=` instead of `>`.
 
 From: [Permutation in String](permutation-string/submission-1.py) (**practise again**)
+
+## Monotonic deque: max of every window
+
+Keep indices whose values go down from front to back. The front is the max (the captain).
+
+For each `i`, in this order:
+1. Front too old (`i - dq[0] >= k`): `popleft()`. An `if` is enough, one index expires per step.
+2. Weaker ones at the back (`nums[i] >= nums[dq[-1]]`): `pop()` in a `while`. They can never be the max again.
+3. `append(i)`.
+4. Once `i >= k - 1`, record `nums[dq[0]]`.
+
+```python
+from collections import deque
+
+def window_max(nums, k):
+    dq, res = deque(), []
+    for i in range(len(nums)):
+        if dq and i - dq[0] >= k:
+            dq.popleft()
+        while dq and nums[i] >= nums[dq[-1]]:
+            dq.pop()
+        dq.append(i)
+        if i >= k - 1:
+            res.append(nums[dq[0]])
+    return res
+```
+
+Store indices, not values: the index says when it expires. O(n), because each index goes in once and out once.
+
+Traps I hit:
+- Clearing the whole deque when only the front had expired.
+- Slicing a deque (`del dq[a:b]` doesn't work).
+- `dq and` must come first, or `dq[-1]` fails on an empty deque.
+- Appending `i` a second time.
+- Recording before the first window is full.
+- Starting the loop at 1 loses the first window when `k = 1`. Test `[7, 2]`, `k = 1`.
+
+From: [Sliding Window Maximum](sliding-window-maximum/submission-3.py) (**practise again**)
 
 ## Sets: have I seen it?
 

@@ -1,7 +1,7 @@
 # Companies that asked my solved problems
 
 Source: github.com/snehasishroy/leetcode-companywise-interview-questions
-Data snapshot: 12 July 2026 | Checked: 29 December 2026
+Data snapshot: 12 July 2026 | Checked: 30 December 2026
 
 Tags are user-reported. No tag does not mean a company never asks it.
 Recency is counted back from the snapshot date.
@@ -16,10 +16,11 @@ Recency is counted back from the snapshot date.
 | 4 | Longest Substring Without Duplicates | 3. Longest Substring Without Repeating Characters | Medium | 23 December 2026 | 11 of 15 |
 | 5 | Generate Parentheses | 22. Generate Parentheses | Medium | 23 December 2026 | 8 of 15 |
 | 6 | Car Fleet | 853. Car Fleet | Medium | 25 December 2026 | 3 of 15 |
-| 7 | Find Target in Rotated Sorted Array | 33. Search in Rotated Sorted Array | Medium | 26 December 2026 | 9 of 15 |
+| 7 | Find Target in Rotated Sorted Array | 33. Search in Rotated Sorted Array | Medium | 29 December 2026 | 9 of 15 |
 | 8 | Longest Repeating Substring With Replacement | 424. Longest Repeating Character Replacement | Medium | 27 December 2026 | 6 of 15 |
 | 9 | Two Sum | 1. Two Sum | Easy | 29 December 2026 | 10 of 15 |
 | 10 | Permutation String | 567. Permutation in String | Medium | 29 December 2026 | 6 of 15 |
+| 11 | Sliding Window Maximum | 239. Sliding Window Maximum | Hard | 30 December 2026 | 9 of 15 |
 
 ## 1. Minimum Stack
 
@@ -82,7 +83,7 @@ Last solved: 25 December 2026 (needs practice: solved after watching the solutio
 
 ## 7. Find Target in Rotated Sorted Array
 
-Last solved: 26 December 2026 (needs practice: solved with hints)
+Last solved: 29 December 2026 (redo solved alone)
 
 | Last reported | Focus | Watch |
 |---|---|---|
@@ -118,3 +119,13 @@ Last solved: 29 December 2026 (**PRACTISE AGAIN: solved with hints**)
 | Within 3 months | Google, Microsoft, Amazon | - |
 | Within 6 months | Apple | Meta |
 | Older than 6 months | Adobe, Databricks | Oracle, Cisco |
+
+## 11. Sliding Window Maximum
+
+Last solved: 30 December 2026 (**PRACTISE AGAIN: solved with hints**)
+
+| Last reported | Focus | Watch |
+|---|---|---|
+| Within 3 months | Google, Microsoft, Amazon | Meta |
+| Within 6 months | NVIDIA | - |
+| Older than 6 months | Adobe, Apple, D. E. Shaw, Salesforce, Uber | Cisco, IBM, Oracle, Palo Alto Networks, PhonePe, ServiceNow |
